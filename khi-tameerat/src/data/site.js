@@ -1,6 +1,9 @@
 import constructionImg from '../assets/images/services-media/construction.png';
 import estimationImg from '../assets/images/services-media/estimation.png';
 import renovationImg from '../assets/images/services-media/renovation.png';
+import constructionHero from '../assets/images/bg-images/constructionbg.jpeg';
+import estimationHero from '../assets/images/bg-images/estimation.jpg';
+import renovationHero from '../assets/images/bg-images/renovation.jpg';
 
 export const company = {
   name: 'KHI Tameraat',
@@ -22,6 +25,7 @@ export const services = [
     slug: 'construction',
     title: 'Construction',
     image: constructionImg,
+    heroImage: constructionHero,
     summary:
       'Residential, commercial and structural construction delivered end-to-end with strict quality control.',
     intro:
@@ -38,6 +42,7 @@ export const services = [
     slug: 'estimation',
     title: 'Estimation & Drafting',
     image: estimationImg,
+    heroImage: estimationHero,
     summary:
       'Accurate quantity takeoffs, cost estimates and technical drawings for projects in Pakistan and the USA.',
     intro:
@@ -54,6 +59,7 @@ export const services = [
     slug: 'renovation',
     title: 'Renovation',
     image: renovationImg,
+    heroImage: renovationHero,
     summary:
       'Renovation and refurbishment that modernises homes, sports facilities and commercial spaces.',
     intro:
