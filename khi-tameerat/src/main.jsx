@@ -26,7 +26,10 @@ const router = createBrowserRouter([
       })),
     ],
   },
-]);
+], {
+  // Match Vite's `base` so routes work under a sub-path (e.g. GitHub Pages)
+  basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/',
+});
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
