@@ -1,65 +1,55 @@
-import React from 'react';
-import constructionImg from '../../assets/images/services-media/construction.png';
-import estimationImg from '../../assets/images/services-media/estimation.png';
-import renovationImg from '../../assets/images/services-media/renovation.png';
-import { Link, Navigate, Router } from 'react-router-dom';
-function HServicesSec() {
-  const servicesData = [
-    {
-      title: 'Construction',
-      src: constructionImg,
-      link: 'construction',
-    },
-    {
-      title: 'Estimation & Drafting',
-      src: estimationImg,
-      link: 'estimation',
-    },
-    {
-      title: 'Renovation',
-      src: renovationImg,
-      link: 'renovation',
-    },
-  ];
+import { Link } from 'react-router-dom';
+import { LuArrowUpRight } from 'react-icons/lu';
+import { services } from '../../data/site';
+import SectionHeading from '../components/SectionHeading';
 
+function HServicesSec() {
   return (
-    <div className="max-w-[1440px] m-auto mt-[45px] md:mt-[160px]">
-      <span className="flex justify-center">
-        <h1 className="uppercase text-[18px] font-bold tracking-[2px] text-[#9ED220]">
-          Our Services
-        </h1>
-      </span>
-      <h1 className="text-center px-[10px] mb-[45px] md:mb-[90px] leading-tight mt-[12px] md:mt-[32px] font-extrabold text-[24px] md:text-[40px] m-auto text-[#333333] max-w-[635px]">
-        Excellence in construction and other services
-      </h1>
-      <div className="flex flex-col items-center px-[20px] gap-y-8 md:flex-row lg:gap-[40px] flex-wrap justify-center">
-        {servicesData.map((s, index) => (
-          <div
-            key={index}
-            className="lg:max-w-[320px] w-[100%] md:max-w-[320px] gap-4 overflow-hidden group relative h-[410px] cursor-pointer rounded-[4px]">
-            <div className="absolute bottom-[0px] left-4 group-hover:bottom-36 z-[99999] transition-all duration-1000 text-white">
-              <h1 className="text-[24px] leading-tight font-semibold">
-                {s.title}
-              </h1>
-              <span className="opacity-0 group-hover:opacity-100 transition-all duration-700 ">
-                <Link
-                  to={`/${s.link}`}
-                  className="inline-block border-[2px] p-2 mt-4 hover:bg-[#9ED220] hover:text-[#333333] text-[13px]">
-                  View Details
-                </Link>
-              </span>
-            </div>
-            <div>
-              <img
-                className="h-full w-full group-hover:brightness-[0.6] transition-all duration-1000 brightness-[0.28]"
-                src={s.src}
-                alt={s.title}
-              />
-            </div>
-          </div>
-        ))}
+    <section id="services" className="section scroll-mt-20">
+      <div className="container-site">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            eyebrow="What we do"
+            title="Complete building services under one roof"
+          />
+          <p className="max-w-sm text-ink-soft">
+            One accountable team for planning, costing and delivery — so nothing
+            gets lost between contractors.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {services.map((s, i) => (
+            <Link
+              key={s.slug}
+              to={`/${s.slug}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5">
+              <div className="aspect-[4/3] overflow-hidden bg-paper">
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-7">
+                <span className="text-xs font-semibold text-ink-muted">
+                  0{i + 1}
+                </span>
+                <h3 className="mt-2 text-xl font-bold">{s.title}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">
+                  {s.summary}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+                  Learn more
+                  <LuArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 

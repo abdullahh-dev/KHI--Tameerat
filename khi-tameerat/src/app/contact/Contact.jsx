@@ -1,69 +1,74 @@
-import { useEffect } from "react";
-import { IoIosMail } from "react-icons/io";
-import { IoLocation } from "react-icons/io5";
-import { MdLocalPhone } from "react-icons/md";
-import bgImg from "../../assets/images/bg-images/contact_us.png";
-import BGSection from "../components/BgSection";
-import ContactForm from "../components/contactusForm/ContactForm";
+import { LuMail, LuMapPin, LuPhone } from 'react-icons/lu';
+import bgImg from '../../assets/images/bg-images/contact_us.png';
+import { company } from '../../data/site';
+import PageHeader from '../components/PageHeader';
+import ContactForm from '../components/contactusForm/ContactForm';
+
+const channels = [
+  { icon: LuPhone, label: 'Call us', value: company.phone, href: company.phoneHref },
+  { icon: LuMail, label: 'Email us', value: company.email, href: company.emailHref },
+  { icon: LuMapPin, label: 'Visit us', value: company.address },
+];
 
 const Contact = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-  const aboutUsData = {
-    img: bgImg,
-    title: "Contact Us",
-    desc: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias, pariatur.",
-  };
   return (
-    <div className="bg-gray-50">
-      <BGSection data={aboutUsData} />
-      {/* Contact Form Container */}
-      <div className="lg:flex-row gap-2 md:gap-24 justify-between max-w-[1440px] flex flex-col gap-y-2 md:gap-y-8 px-[10px] lg:px-20 mx-auto mt-[40px] md:mt-[170px]">
-        <div>
-          <p className="text-[#9ED220] font-bold text-[18px]">Contact Us</p>
-          <h1 className="pt-2 text-[28px] leading-tight md:text-[48px] font-bold max-w-[900px] text-[#333333]">
-            {`            Get in touch with KHI-Tameraat's team of experts`}
-          </h1>
-        </div>
-        <div className="text-[16px]">
-          <h1 className="text-[20px] max-w-[700px] text-[#333333]/90 md:mb-4">
-            Give us a call or send us a message for any queries regarding our
-            companies, culture or services' portfolio.
-          </h1>
-          <ul className="text-[#dbdbdb] pt-4 space-y-4 font-medium">
-            <li className="flex gap-x-2 text-[#333333] items-center">
-              {" "}
-              <MdLocalPhone color="9ED220" size={28} />
-              (+92)-312 1955286
-            </li>
-            <li className="flex gap-x-2 text-[#333333] items-center">
-              {" "}
-              <IoIosMail color="9ED220" size={28} />
-              info@khitameraat.com
-            </li>
-            <li className="flex gap-x-2 text-[#333333] items-center">
-              <IoLocation color="9ED220" size={28} />
-              Block D, Satellite Town, Rawalpindi
-            </li>
-          </ul>
-        </div>
-      </div>
+    <>
+      <PageHeader
+        image={bgImg}
+        eyebrow="Contact"
+        title="Let's talk about your project"
+        lead="Give us a call or send a message for any questions about our services, a quote, or working with us."
+      />
 
-      <div className="md-max:flex lg:flex-row gap-2 lg:gap-24 max-w-[1440px] flex flex-col gap-y-8 px-[10px] lg:px-20 justify-between mx-auto mt-[40px] lg:mt-[120px] mb-[60px]">
-        <div>
-          <h1 className="pt-2 text-[28px] md:text-[48px] font-bold text-[#333333] ">
-            Leave us a message
-          </h1>
-          <p className="text-[#9ED220] font-bold text-[14px] md:text-[18px]">
-            Our team would love to hear from you.
-          </p>
+      <section className="section">
+        <div className="container-site grid gap-12 lg:grid-cols-5 lg:gap-16">
+          <div className="lg:col-span-2">
+            <p className="eyebrow">Get in touch</p>
+            <h2 className="heading-lg mt-4">We&apos;d love to hear from you</h2>
+            <p className="mt-5 leading-relaxed text-ink-soft">
+              Our team usually responds within one business day.
+            </p>
+
+            <ul className="mt-10 space-y-4">
+              {channels.map(({ icon: Icon, label, value, href }) => {
+                const Tag = href ? 'a' : 'div';
+                return (
+                  <li key={label}>
+                    <Tag
+                      {...(href ? { href } : {})}
+                      className="flex items-center gap-4 rounded-2xl border border-line p-5 transition-colors hover:border-ink/30">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-lime/15 text-brand-green">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <span>
+                        <span className="block text-xs font-medium uppercase tracking-wider text-ink-muted">
+                          {label}
+                        </span>
+                        <span className="mt-0.5 block font-semibold text-ink">
+                          {value}
+                        </span>
+                      </span>
+                    </Tag>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
+            <div className="rounded-3xl border border-line bg-white p-8 shadow-xl shadow-black/[0.03] md:p-10">
+              <h3 className="text-xl font-bold">Send us a message</h3>
+              <p className="mt-1 text-sm text-ink-muted">
+                Fields marked * are required.
+              </p>
+              <div className="mt-8">
+                <ContactForm />
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="bg-[#333333] text-white h-max p-8 rounded-lg shadow-md z-10 max-w-lg w-full">
-          <ContactForm />
-        </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 };
 

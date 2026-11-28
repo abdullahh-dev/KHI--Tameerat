@@ -1,26 +1,70 @@
-import React from 'react';
-import BGSection from '../components/BgSection';
+import { LuArrowRight, LuBriefcase, LuGraduationCap, LuUsers } from 'react-icons/lu';
 import bgImg from '../../assets/images/bg-images/careers.jpg';
-import nojob from '../../assets/images/nojob.png';
+import { company } from '../../data/site';
+import PageHeader from '../components/PageHeader';
+import SectionHeading from '../components/SectionHeading';
 
-const careersData = {
-  img: bgImg,
-  title: 'Careers',
-};
+const perks = [
+  {
+    icon: LuGraduationCap,
+    title: 'Learn from engineers',
+    text: 'Work alongside experienced engineers on real sites and real estimates.',
+  },
+  {
+    icon: LuBriefcase,
+    title: 'Varied projects',
+    text: 'Residential, commercial and international estimation work.',
+  },
+  {
+    icon: LuUsers,
+    title: 'Close-knit team',
+    text: 'A small team where your contribution is visible and valued.',
+  },
+];
 
 function Careers() {
   return (
-    <div className="bg-white">
-      <BGSection data={careersData} />
-      <div className="mt-[90px] mx-auto pb-7 max-w-[1440px]">
-        <div className="flex justify-center mb-4 ">
-          <img className="w-[90%] md:w-1/2" src={nojob} alt="sddsu" />
+    <>
+      <PageHeader
+        image={bgImg}
+        eyebrow="Careers"
+        title="Build your career with us"
+        lead="We are always interested in hearing from talented engineers, estimators and site professionals."
+      />
+
+      <section className="section">
+        <div className="container-site">
+          <SectionHeading eyebrow="Why join" title="Grow with KHI Tameraat" />
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {perks.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="rounded-2xl border border-line p-8">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-lime/15 text-brand-green">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <h3 className="mt-6 text-lg font-bold">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-16 rounded-3xl border border-dashed border-line bg-paper px-8 py-14 text-center md:py-20">
+            <p className="eyebrow justify-center">Open positions</p>
+            <h2 className="mt-4 text-2xl font-bold md:text-3xl">
+              No openings right now
+            </h2>
+            <p className="mx-auto mt-3 max-w-md text-ink-soft">
+              We don&apos;t have any vacancies at the moment, but we keep CVs on
+              file. Send yours and we&apos;ll reach out when a role opens up.
+            </p>
+            <a
+              href={`${company.emailHref}?subject=Job%20application`}
+              className="btn-dark mt-8">
+              Send your CV <LuArrowRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
-        <h1 className="mx-auto text-[18px] md:text-[48px] font-semibold text-center">
-          No Job Openings Yet.{' '}
-        </h1>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }
 

@@ -1,15 +1,26 @@
-import './App.css';
+import { useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './app/navbar/Navbar';
 import Footer from './app/footer/Footer';
-import { Outlet } from 'react-router-dom';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
+}
 
 function App() {
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
+      <ScrollToTop />
       <Navbar />
-      <Outlet />
+      <main className="flex-1">
+        <Outlet />
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
 

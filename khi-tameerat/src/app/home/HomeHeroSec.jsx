@@ -1,60 +1,71 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import bgImg from '/src/assets/images/bg-images/home.jpg';
-import { HiArrowLongRight } from 'react-icons/hi2';
+import { LuArrowRight } from 'react-icons/lu';
+import bgImg from '../../assets/images/bg-images/home.jpg';
+import { totalProjects } from '../../data/projects';
+import { services } from '../../data/site';
+
+const stats = [
+  { value: `${totalProjects}+`, label: 'Projects delivered' },
+  { value: services.length, label: 'Core services' },
+  { value: 'PK · US', label: 'Markets served' },
+  { value: 'End-to-end', label: 'Concept to handover' },
+];
+
 function HomeHeroSec() {
   return (
-    <div className="relative w-full h-[60vh] overflow-hidden md:h-[90vh]">
+    <section className="relative isolate overflow-hidden bg-ink">
       <img
         src={bgImg}
-        alt="Background"
-        className="w-full h-full object-cover"
+        alt=""
+        className="absolute inset-0 -z-10 h-full w-full object-cover opacity-50"
       />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/80 to-ink/20" />
 
-      <div className="absolute inset-0 bg-black opacity-60"></div>
-
-      <div className="absolute inset-0 max-w-[1440px] px-[10px] text-white mx-auto w-full h-full flex flex-col justify-center items-center">
-        <div className="md:max-w-[800px] text-[36px] md:text-[80px] text-center font-extrabold leading-[40px] md:leading-[88px]">
-          <h1>
-            Crafting Dreams, We <span className="text-[#9dd221]">Build</span>,
+      <div className="container-site flex min-h-[calc(100vh-72px)] flex-col justify-center py-24">
+        <div className="max-w-3xl animate-fade-up">
+          <p className="eyebrow !text-brand-lime">
+            Construction · Renovation · Estimation
+          </p>
+          <h1 className="heading-xl mt-6 !text-white">
+            Crafting dreams.
+            <br />
+            We <span className="text-brand-lime">build</span>, we{' '}
+            <span className="text-brand-lime">renovate</span>.
           </h1>
-          <h1>
-            We <span className="text-[#9dd221]">Renovate</span>.
-          </h1>
-        </div>
-        <p className="max-w-[790px] text-[#cccccc] text-center text-[12px] font-medium md:text-[16px] tracking-wider mt-2 md:mt-8 leading-snug">
-          KHI Tameraat is your trusted partner in bringing your dreams to life.
-          Whether you are planning a new construction project, remodeling an
-          existing space, or simply need accurate cost estimation, KHI Tameraat
-          has got you covered. With expertise in every aspect of the building
-          process, from concept to completion, we make your vision a reality.
-        </p>
-        <div className="flex flex-col w-full justify-center md:flex-row gap-2 md:space-x-4 mt-4 md:mt-12 font-semibold">
-          <Link to="/contact">
-            <button className="bg-[#9dd221] text-[16px] group px-[20px] text-[#333333] py-[8px] rounded-[4px]">
-              <div className="inline-block transition-all duration-500">
-                Get in Touch
-                <HiArrowLongRight
-                  size={24}
-                  className="inline-block group-hover:translate-x-[3px] transition-all duration-500 ml-[4px]"
-                />
-              </div>
-            </button>
-          </Link>
-          <button className="bg-white/20 border text-[16px] px-[20px] py-[8px] group rounded-[4px]">
-            <Link to="/about">
-              Learn More
-              <span>
-                <HiArrowLongRight
-                  size={24}
-                  className="inline ml-[4px] group-hover:translate-x-[3px] transition-all duration-500"
-                />
-              </span>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
+            An engineering-led construction company in Rawalpindi. From accurate
+            cost estimates to finished buildings, we take your project from
+            concept to completion.
+          </p>
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+            <Link to="/contact" className="btn-primary">
+              Get a free quote <LuArrowRight className="h-4 w-4" />
             </Link>
-          </button>
+            <a href="#services" className="btn-ghost-light">
+              Explore services
+            </a>
+          </div>
         </div>
       </div>
-    </div>
+
+      {/* Stats strip */}
+      <div className="border-t border-white/10 bg-ink/60 backdrop-blur">
+        <dl className="container-site grid grid-cols-2 divide-white/10 md:grid-cols-4 md:divide-x">
+          {stats.map((s) => (
+            <div
+              key={s.label}
+              className="flex flex-col-reverse gap-1 px-2 py-6 md:px-8 md:first:pl-0">
+              <dt className="text-xs font-medium uppercase tracking-wider text-white/50">
+                {s.label}
+              </dt>
+              <dd className="font-display text-3xl font-bold text-white">
+                {s.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
   );
 }
 

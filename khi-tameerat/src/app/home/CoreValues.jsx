@@ -1,76 +1,89 @@
-import React from 'react';
+import {
+  LuBadgeCheck,
+  LuCalendarClock,
+  LuUsers,
+  LuHardHat,
+  LuLeaf,
+  LuLightbulb,
+  LuSlidersHorizontal,
+  LuWallet,
+} from "react-icons/lu";
+import SectionHeading from "../components/SectionHeading";
 
-import { HiBadgeCheck } from 'react-icons/hi';
-import { FaHandshake, FaUserGraduate } from 'react-icons/fa';
-import { MdEco } from 'react-icons/md';
-import { IoIosPricetag, IoMdClock } from 'react-icons/io';
-import { TbBulbFilled } from 'react-icons/tb';
-import { FaUserGear } from 'react-icons/fa6';
+const values = [
+  {
+    icon: LuHardHat,
+    title: "Experienced engineers",
+    text: "Every project is led by qualified engineers, not just site supervisors.",
+  },
+  {
+    icon: LuBadgeCheck,
+    title: "Quality assurance",
+    text: "Materials and workmanship are checked at every stage of the build.",
+  },
+  {
+    icon: LuUsers,
+    title: "Client-centric",
+    text: "Clear communication and regular updates from day one to handover.",
+  },
+  {
+    icon: LuLeaf,
+    title: "Sustainable practices",
+    text: "Efficient designs and materials that reduce waste and long-term costs.",
+  },
+  {
+    icon: LuWallet,
+    title: "Transparent pricing",
+    text: "Detailed estimates and BOQs so you know exactly where money goes.",
+  },
+  {
+    icon: LuLightbulb,
+    title: "Practical design",
+    text: "Modern, functional solutions tailored to how you will use the space.",
+  },
+  {
+    icon: LuCalendarClock,
+    title: "On-time delivery",
+    text: "Realistic schedules, actively managed to keep your project on track.",
+  },
+  {
+    icon: LuSlidersHorizontal,
+    title: "Tailored solutions",
+    text: "From a single renovation to a full build, scoped to your needs.",
+  },
+];
+
 function CoreValues() {
-  const coreValuesData = [
-    {
-      title: 'Experienced Professionals',
-      icon: <FaUserGraduate />,
-    },
-    {
-      title: 'Quality Assurance',
-      icon: <HiBadgeCheck />,
-    },
-    {
-      title: 'Client Centric Approach',
-      icon: <FaHandshake />,
-    },
-    {
-      title: 'Eco-Friendly Practices',
-      icon: <FaUserGraduate />,
-    },
-    {
-      title: 'Budget-Friendly Options',
-      icon: <IoIosPricetag />,
-    },
-    {
-      title: 'Innovative Design',
-      icon: <TbBulbFilled />,
-    },
-    {
-      title: 'Flexible Scheduling',
-      icon: <IoMdClock />,
-    },
-    {
-      title: 'Personalized Solutions',
-      icon: <FaUserGear size={60} />,
-    },
-  ];
-
   return (
-    <div className="md:mt-[160px] mt-[45px]">
-      <span className="flex justify-center">
-        <h1 className="uppercase text-[18px] font-bold tracking-[2px] text-[#9ED220]">
-          Why Choose Us?
-        </h1>
-      </span>
+    <section className="section bg-paper">
+      <div className="container-site">
+        <SectionHeading
+          align="center"
+          eyebrow="Why choose us"
+          title="Top-quality work, on time and on budget"
+          lead="We combine engineering rigour with practical site experience to deliver buildings that last."
+        />
 
-      <h1 className="text-center md:mb-[90px] mb-[45px] px-[10px] leading-tight mt-[12px] md:mt-[32px] font-extrabold text-[24px] md:text-[40px] text-[#333333] mx-auto max-w-[650px]">
-        Choose us for top-quality work, on time and on budget
-      </h1>
-      <div className=" w-full">
-        <div className="max-w-[1440px] flex justify-center items-center w-full h-full  mx-auto">
-          <div className="flex justify-center px-4 gap-4 md:gap-12  flex-wrap">
-            {coreValuesData.map((v) => (
-              <div className="flex flex-col w-full group md:w-[300px] hover:bg-black  bg-[#282828] space-y-8 rounded-md px-y py-8 transition-all duration-500 gap-y-2  items-center">
-                <span className="text-[#9ED220] group-hover:scale-125 duration-700 text-[70px]">
-                  {' '}
-                  {v.icon}
-                </span>
-                <p className="text-white text-[18px] group-hover:-translate-y-4 duration-1000 font-semibold">
-                  {v.title}
-                </p>
-              </div>
-            ))}
-          </div>
+        <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {values.map(({ icon: Icon, title, text }) => (
+            <div
+              key={title}
+              className="group bg-white p-8 transition-colors duration-300 hover:bg-ink"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-lime/15 text-brand-green transition-colors group-hover:bg-brand-lime group-hover:text-ink">
+                <Icon className="h-5 w-5" />
+              </span>
+              <h3 className="mt-6 text-base font-bold transition-colors group-hover:text-white">
+                {title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-soft transition-colors group-hover:text-white/60">
+                {text}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 

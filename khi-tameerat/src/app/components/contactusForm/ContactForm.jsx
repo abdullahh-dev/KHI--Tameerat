@@ -1,147 +1,109 @@
-import { yupResolver } from "@hookform/resolvers/yup";
-import emailjs from "emailjs-com";
-import { useForm } from "react-hook-form";
-import { ToastContainer, toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import * as yup from "yup";
-const serviceID = "service_t1yoxmf";
-const templateID = "template_3n2stst";
-const userID = "11Y6RODWlVy_U5hOx";
+import { yupResolver } from '@hookform/resolvers/yup';
+import emailjs from 'emailjs-com';
+import { useForm } from 'react-hook-form';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { LuArrowRight, LuLoader } from 'react-icons/lu';
+import * as yup from 'yup';
+
+const serviceID = 'service_t1yoxmf';
+const templateID = 'template_3n2stst';
+const userID = '11Y6RODWlVy_U5hOx';
 
 const schema = yup.object().shape({
-  name: yup.string().required("Name is required"),
+  name: yup.string().required('Name is required'),
   email: yup
     .string()
-    .email("Email must be a valid email")
-    .required("Email is required"),
-  message: yup.string().required("Message is required"),
+    .email('Please enter a valid email')
+    .required('Email is required'),
+  message: yup.string().required('Message is required'),
 });
+
+const toastOpts = { position: 'top-right', autoClose: 5000, theme: 'light' };
+
+function Field({ id, label, error, children }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-ink">
+        {label}
+      </label>
+      {children}
+      {error && <p className="mt-1.5 text-xs font-medium text-red-600">{error}</p>}
+    </div>
+  );
+}
 
 function ContactForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     reset,
-  } = useForm({
-    resolver: yupResolver(schema),
-  });
+  } = useForm({ resolver: yupResolver(schema) });
 
-  const formSubmit = (data) => {
-    emailjs.send(serviceID, templateID, data, userID).then(
-      (response) => {
-        if (response.text === "OK") {
-          toast.success("Email sent successfully!", {
-            position: "top-right",
-            autoClose: 5000,
-            hideProgressBar: false,
-            closeOnClick: true,
-            pauseOnHover: true,
-            draggable: true,
-            progress: undefined,
-            theme: "colored",
-          });
-        }
-        reset({
-          name: "",
-          email: "",
-          message: "",
-        });
-      },
-      (error) => {
-        toast.error(error.message || "Failed to send email.", {
-          position: "top-right",
-          autoClose: 5000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          progress: undefined,
-          theme: "colored",
-        });
-        reset({
-          name: "",
-          email: "",
-          message: "",
-        });
+  const formSubmit = async (data) => {
+    try {
+      const response = await emailjs.send(serviceID, templateID, data, userID);
+      if (response.text === 'OK') {
+        toast.success("Thanks! Your message has been sent. We'll be in touch soon.", toastOpts);
+        reset({ name: '', email: '', message: '' });
       }
-    );
+    } catch (error) {
+      toast.error(error?.text || error?.message || 'Failed to send message. Please try again.', toastOpts);
+    }
   };
-  //
+
+  const errCls = (e) => (e ? '!border-red-400 focus:!ring-red-200' : '');
+
   return (
-    <>
-      <form onSubmit={handleSubmit(formSubmit)} className="space-y-4 w-full">
-        <ToastContainer
-          position="top-right"
-          autoClose={5000}
-          hideProgressBar={false}
-          newestOnTop={false}
-          closeOnClick
-          rtl={false}
-          pauseOnFocusLoss
-          draggable
-          pauseOnHover
-          theme="colored"
-        />
-        <div>
-          <label htmlFor="name" className="block font-medium">
-            Name
-          </label>
+    <form onSubmit={handleSubmit(formSubmit)} className="space-y-5" noValidate>
+      <ToastContainer {...toastOpts} />
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field id="name" label="Full name *" error={errors.name?.message}>
           <input
-            {...register("name")}
-            type="text"
+            {...register('name')}
             id="name"
-            name="name"
-            className="w-full aria-errormessage:bg-black mt-2 h-8 text-[#333333] px-2 rounded-[4px]"
+            type="text"
+            autoComplete="name"
+            placeholder="Your name"
+            className={`input ${errCls(errors.name)}`}
           />
-          {errors.name && (
-            <p className="text-[14px] font-bold mt-1 text-red-600">
-              {errors.name.message}
-            </p>
-          )}
-        </div>
-        <div>
-          <label htmlFor="email" className="block">
-            Email
-          </label>
+        </Field>
+        <Field id="email" label="Email *" error={errors.email?.message}>
           <input
-            {...register("email")}
-            type="email"
+            {...register('email')}
             id="email"
-            name="email"
-            className="w-full mt-2 h-8 text-[#333333] px-2 rounded-[4px]"
+            type="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            className={`input ${errCls(errors.email)}`}
           />
-          {errors.email && (
-            <p className="text-[14px] font-bold mt-1 text-red-600">
-              {errors.email?.message}
-            </p>
-          )}
-        </div>
-        <div>
-          <label htmlFor="message" className="block font-medium">
-            Message
-          </label>
-          <textarea
-            {...register("message")}
-            id="message"
-            name="message"
-            rows="4"
-            className="w-full h-[120px] mt-2 text-[#333333] px-2 rounded-[4px]"
-          ></textarea>
-          {errors.message && (
-            <p className="text-[14px] font-bold text-red-600">
-              {errors.message?.message}
-            </p>
-          )}
-        </div>
-        <button
-          type="submit"
-          className="bg-[#9dd221] p-2 text-[#333333] rounded-[4px] hover:bg-[#abdd35] w-full"
-        >
-          Submit
-        </button>
-      </form>
-    </>
+        </Field>
+      </div>
+      <Field id="message" label="Project details *" error={errors.message?.message}>
+        <textarea
+          {...register('message')}
+          id="message"
+          rows={6}
+          placeholder="Tell us about your project — type, location, timeline and budget."
+          className={`input resize-none ${errCls(errors.message)}`}
+        />
+      </Field>
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto">
+        {isSubmitting ? (
+          <>
+            <LuLoader className="h-4 w-4 animate-spin" /> Sending…
+          </>
+        ) : (
+          <>
+            Send message <LuArrowRight className="h-4 w-4" />
+          </>
+        )}
+      </button>
+    </form>
   );
 }
 
